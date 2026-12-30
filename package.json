@@ -1,0 +1,7 @@
+{
+  "name": "virsa-ticket-lookup",
+  "private": true,
+  "type": "module",
+  "scripts": {"start":"node local-dev.mjs","test":"node --test"},
+  "engines": {"node": ">=22"}
+}

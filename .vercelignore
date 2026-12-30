@@ -1,0 +1,4 @@
+.env*
+local-dev.mjs
+*.test.js
+README.md

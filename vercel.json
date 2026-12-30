@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "rewrites": [{"source": "/", "destination": "/index.html"}],
+  "headers": [{"source": "/(.*)", "headers": [
+    {"key":"Content-Security-Policy","value":"default-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"},
+    {"key":"Referrer-Policy","value":"no-referrer"},
+    {"key":"X-Robots-Tag","value":"noindex, nofollow"},
+    {"key":"X-Content-Type-Options","value":"nosniff"}
+  ]}]
+}
