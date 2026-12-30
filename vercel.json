@@ -1,7 +1,10 @@
 {
   "framework": null,
   "outputDirectory": "public",
-  "rewrites": [{"source": "/", "destination": "/index.html"}],
+  "rewrites": [
+    {"source": "/", "destination": "/index.html"},
+    {"source": "/:code([A-Za-z0-9]{6})", "destination": "/index.html"}
+  ],
   "headers": [{"source": "/(.*)", "headers": [
     {"key":"Content-Security-Policy","value":"default-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"},
     {"key":"Referrer-Policy","value":"no-referrer"},

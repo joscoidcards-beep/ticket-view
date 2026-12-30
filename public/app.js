@@ -46,7 +46,9 @@ form.onsubmit=async event=>{
   if(find.disabled)return;
   const method=form.elements.method.value,value=input.value.trim();
   if(!value){error.textContent='Enter your registration detail.';return;}
-  const payload={...previous,[method]:value};
+  await lookup({...previous,[method]:value});
+};
+async function lookup(payload){
   error.textContent='';
   find.disabled=input.disabled=form.querySelector('fieldset').disabled=true;
   find.firstChild.textContent='Finding ticket… ';
@@ -63,7 +65,7 @@ form.onsubmit=async event=>{
       error.textContent=data.error||'Please try again.';
       return;
     }
-    if(!/^[A-Z0-9]{6}$/.test(data.code))throw Error();
+    if(!/^[A-Z0-9]{6}$/.test(data.code) || (payload.code && payload.code!==data.code))throw Error();
     drawTicketCode(data.code);
     $('guest').textContent=data.name;
     previous=null;
@@ -79,7 +81,16 @@ form.onsubmit=async event=>{
     find.firstChild.textContent='Show ticket ';
     if(!main.hidden)input.focus();
   }
-};
+}
 $('print').onclick=()=>window.print();
-$('again').onclick=reset;
+$('again').onclick=()=>{
+  history.replaceState(null,'','/');
+  reset();
+};
 window.addEventListener('pagehide',reset);
+function openDirect(){
+  const match=location.pathname.match(/^\/([a-z0-9]{6})\/?$/i);
+  if(match)lookup({code:match[1].toUpperCase()});
+}
+openDirect();
+window.addEventListener('pageshow',event=>{if(event.persisted)openDirect();});

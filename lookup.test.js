@@ -3,6 +3,15 @@ import assert from 'node:assert/strict';
 import {createLookup} from './lib/lookup.js';
 
 const guest={name:'Alex',checkin_code:'ABC234',email:'private@example.org'};
+test('direct links use exact check-in codes and never disclose a different ticket',async()=>{
+  const {params,data}=await run()({code:'abc234'});
+  assert.equal(params.get('checkin_code'),'eq.ABC234');
+  assert.deepEqual(data,{name:'Alex',code:'ABC234'});
+  assert.equal((await run([])({code:'ABC999'})).status,404);
+  assert.equal((await run()({code:'DEF123'})).data.name,undefined);
+  for(const code of ['',null,'ABC*','ABC2345','%12345'])assert.equal((await run()({code})).status,400);
+  assert.equal((await run()({code:'ABC234',employee:'KLE123'})).status,400);
+});
 function run(rows=[guest]){
   let params;
   const handler=createLookup({SUPABASE_URL:'https://project.supabase.co',SUPABASE_SECRET_KEY:'sb_secret_test'},
